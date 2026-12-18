@@ -1,72 +1,134 @@
 #include "header.h"
-void stud_sort(SLL *ptr) 
+void deleteall(SLL **ptr)
 {
-	if(ptr==0)
-	{
-		printf("no records found");
-		return ;
-	}
-	SLL *p1,*p2,t;
-	p1=ptr;
-	int i,j,c=countnode(ptr),op;
-	printf("enter 1.acr to name 2 acr to marks\n");
-	scanf("%d",&op);
-	switch(op)
-	{
+        if(*ptr==0)
+        {
+                printf("no records");
+                return ;
+        }
+        SLL *del;
+        del=*ptr;
+        while(*ptr)
+        {
+                del=*ptr;
+                *ptr=(*ptr)->next;
+                free(del);
+        }
+        del=0;
+}
 
-		case 1:for(i=0;i<c-1;i++)
-		       {
-			       p2=p1->next;
-			       for(j=0;j<c-1-i;j++)
-			       {
-				       if(strcmp(p1->name,p2->name)>0)
-				       {
-					       t.rollno=p1->rollno;
-					       strcpy(t.name,p1->name);
-					       t.marks=p1->marks;
+void stud_del(SLL **ptr)
+{
+        SLL *del,*prev;
+        int num,op;
+        char *a;
+        del=prev=*ptr;
+        if(*ptr==0)
+        {
+                printf("no records");  return ;
+        }
+        printf("enter your choice\n");
+        printf("1.acr to rollno 2.acr to name\n");
+        scanf("%d",&op);
+        switch(op)
+        {
 
+        case 1:printf("enter the rollno\n");
+        scanf("%d",&num);
+        while(del)
+        {
+        if(del->rollno==num)
+                {
+                        if(del==*ptr)
+                                *ptr=del->next;
+                        else
+                               prev->next=del->next;
+                        free(del);
+                        del=0;
+                       return;
+                }
 
-					       p1->rollno=p2->rollno;
-					       strcpy(p1->name,p2->name);
-					       p1->marks=p2->marks;
+                prev=del;
+                del=del->next;
+}
+break;
 
+case 2:
+{
+    int count=0;
 
-					       p2->rollno=t.rollno;
-					       strcpy(p2->name,t.name);
-					       p2->marks=t.marks;
-				       }
-				       p2=p2->next;
-			       }
-			       p1=p1->next;
-		       }
-		       break;
+    printf("enter the name\n");
+    scanf("%s",a);
 
-		case 2:for(i=0;i<c-1;i++)
-		       {
-			       p2=p1->next;
-			       for(j=0;j<c-1-i;j++)
-			       {
-				       if(p1->marks>p2->marks)
-				       {
-					       t.rollno=p1->rollno;
+    del=*ptr;
 
-					       strcpy(t.name,p1->name);
-					       t.marks=p1->marks;
+    while(del)
+    {
+        if(strcmp(del->name,a)==0)
+        {
+            printf("rollno: %d  name: %s\n",del->rollno,del->name);
+            count++;
+        }
+        del=del->next;
+    }
 
+    if(count==0)
+    {
+        printf("record not found\n");
+        break;
+    }
 
-					       p1->rollno=p2->rollno;
-					       strcpy(p1->name,p2->name);
-					       p1->marks=p2->marks;
+    if(count==1)
+    {
+        del=prev=*ptr;
 
+        while(del)
+        {
+            if(strcmp(del->name,a)==0)
+            {
+                if(del==*ptr)
+                    *ptr=del->next;
+                else
+                    prev->next=del->next;
 
-					       p2->rollno=t.rollno;
-					       strcpy(p2->name,t.name);
-					       p2->marks=t.marks;
-				       }
-				       p2=p2->next;
-			       }
-			       p1=p1->next;
-		       }
-		       break;
-	}
+                free(del);
+                printf("record deleted\n");
+                return;
+            }
+
+            prev=del;
+            del=del->next;
+        }
+    }
+
+    else
+    {
+        printf("enter rollno to delete\n");
+        scanf("%d",&num);
+
+        del=prev=*ptr;
+
+        while(del)
+        {
+            if(del->rollno==num && strcmp(del->name,a)==0)
+            {
+                if(del==*ptr)
+                    *ptr=del->next;
+                else
+                    prev->next=del->next;
+
+                free(del);
+                printf("record deleted\n");
+                return;
+            }
+
+            prev=del;
+            del=del->next;
+        }
+
+        printf("record not found\n");
+    }
+    break;
+}
+}
 }
