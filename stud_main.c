@@ -6,26 +6,47 @@ int main()
 	char op;
         while(1)
         {
+printf("\033[1;36m");
+printf("*****************DATA STRUCTURE**************\n");
+
+
+printf("\033[1;35m");
+
                 printf("enter the option\n");
-		printf("*********************************************************\n");
-                printf("a.add new record\nb.show the list\nc.delete a record\nd.save record\ne.sort the list\nf.count records\ng.delete all records\nh.reverselist\ni.modify a record\nj.exit\n");
-                
-		printf("*********************************************************\n");
+
+		printf("*******************////////////////////////*******************\n");
+
+printf("\033[1;36m");
+
+
+printf("R.add new record\nE.show the list\nN.delete a record\nU.save record\nK.sort the list\nA.count records\n");  
+
+printf("\033[1;33m");
+
+printf("r.delete all records\ne.reverselist\nn.modify a record\nu.exit\n"); 
+    printf("\033[1;36m");
+
+		printf("*********************/////////////////////////*******************\n");
 		scanf(" %c",&op);
+printf("\033[1;32m");
                 switch(op)
                 {
-                        case 'a':add_data(&headptr);break;
-                        case 'b':printnode(headptr);break;
-                        case 'c':stud_del(&headptr);break;
-                        case 'd':stud_save(headptr);break;
-                        case 'e':stud_sort(headptr);break;
-                        case 'f':c=countnode(headptr);
+                     
+
+                        case 'R':add_data(&headptr);break;
+                        case 'E':printnode(headptr);break;
+                        case 'N':stud_del(&headptr);break;
+                        case 'U':stud_save(headptr);break;
+                        case 'K':stud_sort(headptr);break;
+                        case 'A':c=countnode(headptr);
                               printf("%d",c);
                               break;
-                        case 'g':deleteall(&headptr);break;
-                        case 'h':revlist(headptr);break;
-                        case 'i':modify(headptr);break;
-                        case 'j':return 0;
+                        case 'r':deleteall(&headptr);break;
+                        case 'e':revlist(headptr);break;
+                        case 'n':modify(headptr);break;
+                        case 'u':return 0;
+printf("\033[1;36m");
+
 			default:printf("invalid choice\n");
 			        
                 }
