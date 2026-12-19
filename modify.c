@@ -12,17 +12,20 @@ void modify(SLL *ptr)
                 printf("no records found\n");
                 return;
         }
+printf("\033[1;33m");
 
-        printf("Enter which record to search for modification\n");
-        printf("1 : Search by roll number\n");
-        printf("2 : Search by name\n");
-        printf("3 : Search by percentage\n");
+        printf("\033[1;33mEnter which record want  to search for modification\n");
+        printf("\033[1;32m1 : Search by roll number\n");
+        printf("\033[1;36m2: Search by name\n");
+        printf("\033[1;35m3 : Search by percentage\n");
+        printf("\033[0m");
         scanf(" %d",&op);
 
         switch(op)
         {
                 
                 case 1:
+                        printf("\033[1;33m");
                         printf("enter roll number to search\n");
                         scanf("%d",&rollno);
 
@@ -33,18 +36,21 @@ void modify(SLL *ptr)
                                 if(ptr->rollno==rollno)
                                 {
                                         f=1;
+                                        printf("\033[1;32m");
 
                                         printf("Current details:\n");
                                         printf("%d %s %f\n",
                                                ptr->rollno,
                                                ptr->name,
                                                ptr->marks);
+                                       printf("\033[1;35m");
 
-                                        printf("enter updated name and percentage\n");
+                                        printf("enter modified name and percentage\n");
                                         scanf("%s %f",name1,&marks1);
-
+                                           
                                         strcpy(ptr->name,name1);
                                         ptr->marks=marks1;
+                                       printf("\033[1;33m");
 
                                         printf("Modified details:\n");
                                         printf("%d %s %f\n",
@@ -66,6 +72,8 @@ void modify(SLL *ptr)
 
                 
                 case 2:
+printf("\033[1;33m");
+
                         printf("enter name to search\n");
                         scanf("%s",name);
 
@@ -97,7 +105,7 @@ void modify(SLL *ptr)
                                 {
                                         if(strcmp(ptr->name,name)==0)
                                         {
-                                                printf("enter updated name and percentage\n");
+                                                printf("enter modified name and percentage\n");
 
                                                 scanf("%s %f",name1,&marks1);
 
@@ -114,6 +122,7 @@ void modify(SLL *ptr)
                         }
 else
 {
+printf("\033[1;33m");
 
 printf("enter roll number of the record to modify\n");
                                 scanf("%d",&rollno);
@@ -142,6 +151,8 @@ printf("enter roll number of the record to modify\n");
  break;
                
                 case 3:
+printf("\033[1;35m");
+
                         printf("enter percentage to search\n");
                         scanf("%f",&marks);
 
@@ -202,7 +213,7 @@ ptr=temp;
                                         if(ptr->rollno==rollno &&
                                            ptr->marks==marks)
                                         {
-                                                printf("enter updated name and percentage\n");
+                                                printf("enter modifide name and percentage\n");
                                                 scanf("%s %f",name1,&marks1);
 
                                                 strcpy(ptr->name,name1);
