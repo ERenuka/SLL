@@ -3,7 +3,8 @@ void deleteall(SLL **ptr)
 {
         if(*ptr==0)
         {
-                printf("no records");
+                printf("\033[1;32m");
+                printf("node deleted successfully \n");
                 return ;
         }
         SLL *del;
@@ -25,15 +26,24 @@ void stud_del(SLL **ptr)
         del=prev=*ptr;
         if(*ptr==0)
         {
-                printf("no records");  return ;
+            printf("\033[1;31m");
+                printf("no records\n");
+          printf("\033[0m");
+  return ;
         }
+         printf("\033[1;33m");
         printf("enter your choice\n");
-        printf("1.acr to rollno 2.acr to name\n");
+        printf("\033[1;36m");
+        printf("1.based on rollno 2.based on name\n");
+       printf("\033[0m");
         scanf("%d",&op);
         switch(op)
         {
 
-        case 1:printf("enter the rollno\n");
+        case 1:
+printf("\033[1;32m");
+printf("enter the rollno\n");
+printf("\033[0m");
         scanf("%d",&num);
         while(del)
         {
@@ -53,10 +63,11 @@ void stud_del(SLL **ptr)
 }
 break;
 
+
 case 2:
 {
     int count=0;
-
+printf("\033[1;36m");
     printf("enter the name\n");
     scanf("%s",a);
 
@@ -66,6 +77,8 @@ case 2:
     {
         if(strcmp(del->name,a)==0)
         {
+printf("\033[1;33m");
+
             printf("rollno: %d  name: %s\n",del->rollno,del->name);
             count++;
         }
@@ -74,6 +87,8 @@ case 2:
 
     if(count==0)
     {
+printf("\033[1;36m");
+
         printf("record not found\n");
         break;
     }
@@ -92,7 +107,7 @@ case 2:
                     prev->next=del->next;
 
                 free(del);
-                printf("record deleted\n");
+                printf("record deleted successfully\n");
                 return;
             }
 
@@ -103,6 +118,8 @@ case 2:
 
     else
     {
+printf("\033[1;31m");
+
         printf("enter rollno to delete\n");
         scanf("%d",&num);
 
@@ -118,13 +135,16 @@ case 2:
                     prev->next=del->next;
 
                 free(del);
-                printf("record deleted\n");
+printf("\033[1;33m");
+
+                printf("record deleted successfully\n");
                 return;
             }
 
             prev=del;
             del=del->next;
         }
+printf("\033[1;31m");
 
         printf("record not found\n");
     }
@@ -132,5 +152,3 @@ case 2:
 }
 }
 }
-
-
